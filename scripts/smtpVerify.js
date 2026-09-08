@@ -38,14 +38,16 @@ const port = Number(process.env.SMTP_PORT || 587);
 
 (async () => {
   await runVerify('host-port', {
-    host: process.env.SMTP_HOST || 'smtp.gmail.com',
-    port,
-    secure: port === 465,
-    auth: { user, pass },
-  });
+  host: process.env.SMTP_HOST || 'smtp.gmail.com',
+  port,
+  secure: port === 465,
+  family: 4,
+  auth: { user, pass },
+});
 
-  await runVerify('gmail-service', {
-    service: 'gmail',
-    auth: { user, pass },
-  });
+ await runVerify('gmail-service', {
+  service: 'gmail',
+  family: 4,
+  auth: { user, pass },
+});                                                    
 })();

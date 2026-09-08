@@ -80,18 +80,20 @@ const getTransportConfig = () => {
   if ((!host && !service) || !user || !pass) return null;
 
   if (service) {
-    return {
-      service,
-      auth: { user, pass },
-    };
-  }
-
   return {
-    host,
-    port,
-    secure: port === 465,
+    service,
+    family: 4,
     auth: { user, pass },
   };
+}
+
+return {
+  host,
+  port,
+  secure: port === 465,
+  family: 4,
+  auth: { user, pass },
+};
 };
 
 const buildOtpEmail = ({ otp, firstName, purpose = 'verify your email' }) => ({
